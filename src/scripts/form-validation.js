@@ -25,6 +25,12 @@ export function initFormValidation() {
 
                 const error = input.nextElementSibling;
 
+                if (!error) {
+                    console.error(`Missing error element for "${input.name}" field`);
+
+                    return;
+                }
+
                 if (input.name === "name") {
                     error.textContent = "Please enter your full name.";
                 } else if (input.name === "email") {
@@ -52,6 +58,8 @@ function checkValidity(event) {
     if (event.currentTarget.validity.valid && event.currentTarget.value.trim() !== "") {
         const currentEl = event.currentTarget;
         const error = currentEl.nextElementSibling;
+
+        if (!error) return;
 
         error.textContent = "";
         error.classList.remove("error-active");
