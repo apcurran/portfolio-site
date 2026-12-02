@@ -49,7 +49,7 @@ export function initFormValidation() {
 }
 
 function checkValidity(event) {
-    if (event.currentTarget.validity.valid && event.currentTarget.value !== "") {
+    if (event.currentTarget.validity.valid && event.currentTarget.value.trim() !== "") {
         const currentEl = event.currentTarget;
         const error = currentEl.nextElementSibling;
 
