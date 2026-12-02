@@ -15,12 +15,20 @@ export function initVideoPopover() {
     }
 
     for (let videoLink of videoLinks) {
-        videoLink.addEventListener("click", function handleVideoPopover(event) {
+        videoLink.addEventListener("click", async function handleVideoPopover(event) {
             event.preventDefault();
 
             video.src = videoLink.href;
             popover.showPopover();
-            video.play();
+
+            try {
+                await video.play();
+            } catch (error) {
+                // AbortError: popover closed (or a new src loaded) before playback started
+                if (error.name !== "AbortError") {
+                    console.error("Video playback failed:", error);
+                }
+            }
         });
     }
 
