@@ -39,11 +39,11 @@ export function initFormValidation() {
     }
 
     username.addEventListener("blur", checkValidity);
-    username.addEventListener("keyup", checkValidity);
+    username.addEventListener("input", checkValidity);
     email.addEventListener("blur", checkValidity);
-    email.addEventListener("keyup", checkValidity);
+    email.addEventListener("input", checkValidity);
     message.addEventListener("blur", checkValidity);
-    message.addEventListener("keyup", checkValidity);
+    message.addEventListener("input", checkValidity);
 
     form.addEventListener("submit", finalValidity);
 }
