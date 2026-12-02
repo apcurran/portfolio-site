@@ -8,6 +8,12 @@ export function initVideoPopover() {
     /** @type {HTMLVideoElement} */
     const video = popover?.querySelector("video");
 
+    if (!popover || !video) {
+        console.error("Could not retrieve video popover or video element");
+
+        return;
+    }
+
     for (let videoLink of videoLinks) {
         videoLink.addEventListener("click", function handleVideoPopover(event) {
             event.preventDefault();
