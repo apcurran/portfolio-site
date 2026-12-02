@@ -35,7 +35,10 @@ export function initVideoPopover() {
     popover.addEventListener("toggle", function handleVideoPopoverCloseCleanup(event) {
         if (event.newState === "closed") {
             video.pause();
-            video.src = "";
+            // Remove src + load() fully unloads the video (stops download, frees buffer).
+            // Avoid src = "": it triggers a failed load and fires an error event.
+            video.removeAttribute("src");
+            video.load();
         }
     });
 }
